@@ -2,6 +2,11 @@
 This is the place I put my resources, I have no prior background in image processing and python opencv,
 Here where I stashed, any links I found usefull for me.
 
+# Keywords & terms I don't understand
+- morphological operations
+- Gaussian blur
+- segmentation confidence
+
 # Links 
 https://prince-canuma.medium.com/how-to-do-image-segmentation-in-minutes-b49e15fa19f0
 https://www.linkedin.com/pulse/classical-image-segmentation-using-thresholding-g-her-w-adhane
