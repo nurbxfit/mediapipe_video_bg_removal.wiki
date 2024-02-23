@@ -15,6 +15,6 @@ https://pyimagesearch.com/2020/09/28/image-segmentation-with-mask-r-cnn-grabcut-
 
 ## Alpha blending
 https://stackoverflow.com/questions/76358834/png-transparency-with-opencv-in-python
-https://www.geeksforgeeks.org/opencv-alpha-blending-and-masking-of-images/
-https://learnopencv.com/alpha-blending-using-opencv-cpp-python/
+https://www.geeksforgeeks.org/opencv-alpha-blending-and-masking-of-images
+https://learnopencv.com/alpha-blending-using-opencv-cpp-python
 https://docs.opencv.org/3.4/d5/dc4/tutorial_adding_images.html
