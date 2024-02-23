@@ -1,0 +1,7 @@
+# About 
+This is the place I put my resources, I have no prior background in image processing and python opencv,
+Here where I stashed, any links I found usefull for me.
+
+# Links 
+https://prince-canuma.medium.com/how-to-do-image-segmentation-in-minutes-b49e15fa19f0
+
