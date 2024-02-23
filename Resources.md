@@ -18,3 +18,4 @@ https://stackoverflow.com/questions/76358834/png-transparency-with-opencv-in-pyt
 https://www.geeksforgeeks.org/opencv-alpha-blending-and-masking-of-images
 https://learnopencv.com/alpha-blending-using-opencv-cpp-python
 https://docs.opencv.org/3.4/d5/dc4/tutorial_adding_images.html
+https://note.nkmk.me/en/python-opencv-numpy-alpha-blend-mask/
