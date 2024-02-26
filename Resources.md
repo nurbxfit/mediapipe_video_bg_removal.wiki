@@ -20,3 +20,19 @@ Here where I stashed, any links I found usefull for me.
 - https://learnopencv.com/alpha-blending-using-opencv-cpp-python
 - https://docs.opencv.org/3.4/d5/dc4/tutorial_adding_images.html
 - https://note.nkmk.me/en/python-opencv-numpy-alpha-blend-mask/
+
+# Replace video audio example 
+```py
+import ffmpeg
+def replace_audio(video_path,audio_path):
+    output_path = os.path.join('output','final.mp4')
+    video = ffmpeg.input(video_path)
+    audio = ffmpeg.input(audio_path)
+    video_duration = ffmpeg.probe(video_path)['format']['duration']
+
+    # Trim or pad the audio to match the video duration
+    audio = audio.filter('adelay', '{}|{}'.format(video_duration, video_duration))
+
+    process = ffmpeg.output(video, audio, output_path, vcodec='copy', acodec='aac', strict='experimental')
+    process.run()
+```
