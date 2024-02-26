@@ -22,6 +22,7 @@ Here where I stashed, any links I found usefull for me.
 - https://note.nkmk.me/en/python-opencv-numpy-alpha-blend-mask/
 
 # Replace video audio example 
+we can define seperate function to read the final video and add audio to it
 ```py
 import ffmpeg
 def replace_audio(video_path,audio_path):
@@ -35,4 +36,30 @@ def replace_audio(video_path,audio_path):
 
     process = ffmpeg.output(video, audio, output_path, vcodec='copy', acodec='aac', strict='experimental')
     process.run()
+```
+or we can stich it during the output process
+```py
+def create_output_process(destination_path, width, height, frame_rate=24, audio_file_path=None):
+    os.makedirs(destination_path, exist_ok=True)
+    output_file_path = os.path.join(destination_path, 'output.mp4')
+
+    ffmpeg_input = ffmpeg.input('pipe:', format='rawvideo', pix_fmt='rgba', s='{}x{}'.format(width, height))
+
+    if audio_file_path:
+        ffmpeg_audio_input = ffmpeg.input(audio_file_path)
+        output_process = (
+            ffmpeg.concat(ffmpeg_input, ffmpeg_audio_input, v=1, a=1)
+            .output(output_file_path, vcodec='libx264', pix_fmt='yuv420p', r=frame_rate, acodec='aac', strict='experimental')
+            .overwrite_output()
+            .run_async(pipe_stdin=True)
+        )
+    else:
+        output_process = (
+            ffmpeg_input
+            .output(output_file_path, vcodec='libx264', pix_fmt='yuv420p', r=frame_rate, acodec='aac', strict='experimental')
+            .overwrite_output()
+            .run_async(pipe_stdin=True)
+        )
+
+    return output_process
 ```
