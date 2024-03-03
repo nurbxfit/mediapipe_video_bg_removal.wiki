@@ -21,6 +21,8 @@ Here where I stashed, any links I found usefull for me.
 - https://docs.opencv.org/3.4/d5/dc4/tutorial_adding_images.html
 - https://note.nkmk.me/en/python-opencv-numpy-alpha-blend-mask/
 
+- https://copyprogramming.com/howto/compositing-images-by-blurred-mask-in-numpy
+
 - https://youtu.be/xSzsD4kXhRw
 
 # Replace video audio example 
