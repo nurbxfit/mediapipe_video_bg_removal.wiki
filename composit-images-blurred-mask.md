@@ -37,3 +37,28 @@ output:
 we have an oval with some blurred edges mixing two images.
 
 ![image](https://github.com/nurbxfit/py_video_bg_remover/assets/24749830/68fa0f35-511d-47e0-bb59-6b3713613750)
+
+## Google Gemini Explanation: 
+```
+You're on the right track with your improved approach using element-wise multiplication with maskf * frame. This method allows for smoother compositing by leveraging the intermediate float64 representation. Here's a breakdown of why the two methods differ in terms of image blending:
+
+1. Fixed Threshold with cv2.bitwise_and:
+
+Using cv2.bitwise_and with a uint8 mask creates a sharp transition between the foreground and background.
+The mask elements are either 0 (black) or 255 (white).
+Pixels corresponding to 0 in maskf in cv2.bitwise_and become completely black in the output, resulting in a hard edge.
+2. Smooth Transition with Element-wise Multiplication:
+
+Multiplying maskf (normalized by 255) with frame performs a weighted blending.
+Pixel values in the output are proportional to the corresponding values in maskf.
+Values closer to 1 allow more of the foreground (frame) to remain, creating a gradual transition.
+Values closer to 0 result in more of the background (new_bg) appearing, achieving a smoother blending effect.
+Therefore, your improved approach using (maskf * frame).astype(np.uint8) provides a visually smoother compositing due to the weighted blending nature of element-wise multiplication compared to the fixed thresholding of cv2.bitwise_and.
+
+Here are some additional points to consider:
+
+Precision vs. Efficiency: Using float64 calculations can be more precise but computationally less efficient than uint8 operations. If real-time performance is critical, consider optimizing your code by converting back to uint8 earlier in the pipeline after achieving the desired level of precision.
+Alternative Blending Techniques: Explore other blending techniques like alpha blending (using the alpha channel) or weighted average for different compositing needs.
+Remember to choose the method that best suits your specific requirements based on visual quality, performance, and computational needs.
+
+```
