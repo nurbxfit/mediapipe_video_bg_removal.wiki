@@ -43,7 +43,7 @@ def run_case_eight(frame,new_bg,person_mask,overlay):
 
     person_on_new_bg = person_without_bg + roi_with_person_cutout
 
-    final = new_bg
+    final = new_bg.copy()
     final[y_offset:y_offset + frame.shape[0], x_offset:x_offset + frame.shape[1]] = person_on_new_bg
 
     final = cv2.addWeighted(final,0.7,new_bg,0.3,0)
