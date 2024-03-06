@@ -101,3 +101,20 @@ def run_case_10(frame,new_bg,person_mask,overlay=None):
     return new_bg
 
 ```
+
+## Making the background blurred white 
+```python
+ white_background = np.ones_like(frame) * 255
+    white_background_with_person_cutout = (white_background * (1 - person_maskf)).astype(np.uint8)
+
+    cv2.imshow('white_bg',white_background)
+    person_only = (frame * person_maskf).astype(np.uint8)
+    cv2.imshow('person_only',person_only)
+
+    person_only_white_bg = person_only + white_background_with_person_cutout
+    cv2.imshow('person_only_white_bg',person_only_white_bg)
+
+    # person only on blurred frame
+    person_on_blurred_frame = cv2.addWeighted(person_only_white_bg,0.7,blurred_frame,0.3,0) / 255.0
+
+```
