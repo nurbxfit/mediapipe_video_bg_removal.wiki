@@ -25,6 +25,12 @@ Here where I stashed, any links I found usefull for me.
 
 - https://youtu.be/xSzsD4kXhRw
 
+# other useful
+- https://www.kdnuggets.com/2021/10/real-time-image-segmentation-5-lines-code.html
+- https://pixellib.readthedocs.io/en/latest/change_video_bg.html
+- https://medium.com/@codetrade/pixellib-a-python-library-for-easy-image-segmentation-ea9ebf784c8e
+- https://www.codetrade.io/blog/how-to-perform-image-segmentation-with-pixellib/
+
 # Replace video audio example 
 we can define seperate function to read the final video and add audio to it
 ```py
