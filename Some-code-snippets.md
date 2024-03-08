@@ -34,3 +34,16 @@ three_channel_mask = np.repeat(overlay_mask[..., np.newaxis], 3, axis=-1)
     overlay_maskf = (overlay_mask/255).astype(np.float64)
     overlay_maskf = cv2.merge([overlay_maskf,overlay_maskf,overlay_maskf])
 ```
+
+# conver pixilib mask into numpy mask
+- note: pixilib return mask with value `True` or `False`, we need to change it to `0` or `255`
+```python
+ uint8_mask = np.zeros((mask.shape[0], mask.shape[1]))
+
+    for i in range(mask.shape[0]):
+        for j in range(mask.shape[1]):
+            if mask[i,j].all():
+                uint8_mask[i,j] = 255
+            else:
+                uint8_mask[i,j] = 0
+```
